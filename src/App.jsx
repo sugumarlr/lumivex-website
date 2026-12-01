@@ -26,11 +26,47 @@ export default function App() {
           }
         })
       },
-      { threshold: 0.12, rootMargin: "0px 0px -36px 0px" },
+      { threshold: 0, rootMargin: "160px 0px" },
     )
 
+    let frame = 0
+    const revealNearby = () => {
+      if (frame) return
+
+      frame = window.requestAnimationFrame(() => {
+        frame = 0
+        elements.forEach((element) => {
+          if (element.classList.contains("is-visible")) return
+
+          const bounds = element.getBoundingClientRect()
+          if (bounds.top <= window.innerHeight + 160 && bounds.bottom >= -160) {
+            element.classList.add("is-visible")
+            observer.unobserve(element)
+          }
+        })
+      })
+    }
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState !== "visible") return
+      if (frame) window.cancelAnimationFrame(frame)
+      frame = 0
+      revealNearby()
+    }
+
     elements.forEach((element) => observer.observe(element))
-    return () => observer.disconnect()
+    window.addEventListener("scroll", revealNearby, { passive: true })
+    window.addEventListener("resize", revealNearby)
+    document.addEventListener("visibilitychange", handleVisibilityChange)
+    revealNearby()
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener("scroll", revealNearby)
+      window.removeEventListener("resize", revealNearby)
+      document.removeEventListener("visibilitychange", handleVisibilityChange)
+      if (frame) window.cancelAnimationFrame(frame)
+    }
   }, [])
 
   return (
