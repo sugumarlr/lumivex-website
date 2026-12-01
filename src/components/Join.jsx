@@ -163,8 +163,8 @@ export default function Join() {
 
   return (
     <section className="section section-navy" id="take-part">
-      <div className="wrap">
-        <header className="section-head">
+      <div className="wrap join-grid">
+        <header className="section-head" data-reveal="left">
           <p className="kicker kicker-gold">Join</p>
           <h2>Be part of the science behind human intelligence.</h2>
           <p className="lede">
@@ -173,7 +173,7 @@ export default function Join() {
             data engineering, and scientific communication all have a place in the work.
           </p>
         </header>
-        <div className="form-stage">
+        <div className="form-stage" data-reveal="right">
           <div className="seg" role="tablist" aria-label="How to take part" onKeyDown={onTabsKeyDown}>
             {enquiries.map((item) => (
               <button

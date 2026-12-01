@@ -1,16 +1,26 @@
+import { useState } from "react"
 import { asset } from "../asset.js"
 
 export default function About() {
+  const [autoplay] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+
   return (
-    <section className="section" id="about">
+    <section className="section section-tint about-section" id="about">
       <div className="wrap about-grid">
-        <figure className="shot">
-          <img
-            src={asset("lab-study.jpg")}
-            alt="A quiet laboratory, with a gold network model of a brain on the monitor."
-          />
+        <figure className="shot about-shot" data-reveal="image">
+          <video
+            autoPlay={autoplay}
+            muted
+            loop
+            playsInline
+            preload={autoplay ? "metadata" : "none"}
+            poster={asset("research-work.jpg")}
+            aria-label="A researcher studying cognitive data in a laboratory."
+          >
+            <source src={asset("about-lab.mp4")} type="video/mp4" />
+          </video>
         </figure>
-        <div>
+        <div className="about-copy" data-reveal>
           <header className="section-head">
             <p className="kicker">About</p>
             <h2>Where neuroscience meets data science.</h2>
@@ -33,21 +43,21 @@ export default function About() {
               how carefully the data is collected, organised, studied, and interpreted.
             </p>
           </div>
+          <div className="about-pillars">
+            <article>
+              <h3>Science</h3>
+              <p>The foundation. Questions, methods, and the standard a result has to meet.</p>
+            </article>
+            <article>
+              <h3>Data</h3>
+              <p>The language. Structured records that can be compared, studied, and extended.</p>
+            </article>
+            <article>
+              <h3>Intelligence</h3>
+              <p>The focus. Cognitive performance studied as many dimensions, not one score.</p>
+            </article>
+          </div>
         </div>
-      </div>
-      <div className="wrap principle-row">
-        <article>
-          <h3>Science</h3>
-          <p>The foundation. Questions, methods, and the standard a result has to meet.</p>
-        </article>
-        <article>
-          <h3>Data</h3>
-          <p>The language. Structured records that can be compared, studied, and extended.</p>
-        </article>
-        <article>
-          <h3>Intelligence</h3>
-          <p>The focus. Cognitive performance studied as many dimensions, not one score.</p>
-        </article>
       </div>
     </section>
   )
